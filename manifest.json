@@ -1,0 +1,9 @@
+{
+  "name": "Tra cứu Thông tư 93/2026/TT-BGDĐT",
+  "short_name": "Thông tư 93 BGD",
+  "description": "Công cụ tự xác định trường hợp bổ nhiệm, bổ nhiệm lại CDNN và xếp lương nhà giáo theo Thông tư 93/2026/TT-BGDĐT",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f1f5f9",
+  "theme_color": "#1e3a8a"
+}

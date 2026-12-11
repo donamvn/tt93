@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1e3a8a" />
+  <meta name="description" content="Công cụ tra cứu & tự xác định trường hợp bổ nhiệm, bổ nhiệm lại chức danh nghề nghiệp và xếp lương nhà giáo theo Thông tư 93/2026/TT-BGDĐT và Công văn 8830/BGDĐT-NGCBQLGD." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Tra cứu Thông tư 93/2026/TT-BGDĐT | Bổ nhiệm CDNN & Xếp lương Nhà giáo</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header cố định -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">⚖️</div>
+        <div class="brand-text">
+          <h1>Thông tư 93/2026/TT-BGDĐT</h1>
+          <p>Bổ nhiệm, bổ nhiệm lại CDNN & Xếp lương Nhà giáo • Hạn: 31/12/2026</p>
+        </div>
+      </div>
+      <a href="./93-2026-TT-BGDDT.pdf" target="_blank" rel="noopener" class="pdf-pill-btn" title="Mở file PDF gốc ký số">
+        📄 PDF Gốc
+      </a>
+    </div>
+
+    <!-- Thanh tìm kiếm tức thì (có dấu & không dấu) -->
+    <div class="search-bar-wrap">
+      <div class="search-box">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input
+          type="search"
+          id="globalSearch"
+          placeholder="Tìm nhanh: 09 năm BHXH, V.07.04.31, cơ cấu hạng, bảo lưu, 8830..."
+          autocomplete="off"
+          aria-label="Tìm kiếm nội dung Thông tư 93/2026/TT-BGDĐT"
+        />
+        <button type="button" id="clearSearchBtn" class="clear-btn hidden" aria-label="Xóa">✕</button>
+      </div>
+      <div class="quick-tags" id="quickTags">
+        <button type="button" class="tag-chip" data-query="09 năm">⏱️ 09 năm BHXH</button>
+        <button type="button" class="tag-chip" data-query="cơ cấu hạng">🔓 Cơ cấu hạng</button>
+        <button type="button" class="tag-chip" data-query="bảo lưu">💰 Bảo lưu lương</button>
+        <button type="button" class="tag-chip" data-query="minh chứng">📂 Minh chứng i1-i4</button>
+        <button type="button" class="tag-chip" data-query="8830">📌 CV 8830 Bộ GD</button>
+        <button type="button" class="tag-chip" data-query="khoa học giáo dục">🎓 CĐ MN + ĐH KHGD</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Panel kết quả tìm kiếm -->
+  <section id="searchResultsPanel" class="search-results-panel hidden" aria-live="polite">
+    <div class="container">
+      <div class="search-results-header">
+        <span id="searchCountText">Kết quả tra cứu</span>
+        <button type="button" id="closeSearchPanel" class="link-btn">Đóng</button>
+      </div>
+      <div id="searchResultsList" class="results-list"></div>
+    </div>
+  </section>
+
+  <!-- Nội dung chính -->
+  <main class="app-main container">
+    <!-- TAB 1: CÔNG CỤ TỰ XÁC ĐỊNH CÁ NHÂN -->
+    <section id="tab-wizard" class="tab-panel active" aria-labelledby="nav-wizard">
+      <div class="hero-banner">
+        <div class="hero-tag">KHÔNG PHẢI XÉT THĂNG HẠNG • KHÔNG PHỤ THUỘC CƠ CẤU HẠNG</div>
+        <h2>Tôi thuộc Trường hợp nào theo Thông tư 93?</h2>
+        <p>Chọn thông tin hồ sơ của thầy/cô để hệ thống tự động đối chiếu Điều 5 TT93, tính mã hạng mới và chế độ lương.</p>
+      </div>
+
+      <article class="card">
+        <h3>1️⃣ Chọn cấp học đang giảng dạy</h3>
+        <div class="level-chips" id="wizLevelGroup">
+          <button type="button" class="level-chip active" data-level="mamnon">👶 Mầm non</button>
+          <button type="button" class="level-chip" data-level="tieuhoc">📘 Tiểu học</button>
+          <button type="button" class="level-chip" data-level="thcs">📗 THCS</button>
+          <button type="button" class="level-chip" data-level="thpt">📕 THPT</button>
+          <button type="button" class="level-chip" data-level="gdtx">📙 GDTX</button>
+        </div>
+
+        <h3 style="margin-top:16px;">2️⃣ Tình huống hồ sơ thực tế của thầy/cô</h3>
+        <div class="radio-stack" id="wizScenarioGroup">
+          <label class="radio-card selected">
+            <input type="radio" name="wizCase" value="th1" checked />
+            <div>
+              <strong>Giai đoạn 03/11/2015 – 20/3/2021: Được bổ nhiệm NGAY vào hạng cao (không qua thi/xét)</strong>
+              <span>Sau tuyển dụng, hết tập sự (kể cả tuyển trước 03/11/2015 hết tập sự sau 03/11/2015) hoặc sau khi có bằng ĐH/Thạc sĩ được bổ nhiệm ngay Hạng II (MN, TH, THCS) hoặc Hạng I (THPT).</span>
+            </div>
+          </label>
+
+          <label class="radio-card">
+            <input type="radio" name="wizCase" value="th2" />
+            <div>
+              <strong>Giai đoạn 20/3/2021 – trước 30/10/2026: Bị bổ nhiệm xuống hạng thấp hơn do khống chế tỷ lệ cơ cấu hạng</strong>
+              <span>Đã từng giữ Hạng I hoặc Hạng II (hoặc tương đương) và đủ điều kiện, nhưng do địa phương hạn chế cơ cấu hạng nên bị xếp xuống Hạng II hoặc Hạng III.</span>
+            </div>
+          </label>
+
+          <label class="radio-card">
+            <input type="radio" name="wizCase" value="th3" />
+            <div>
+              <strong>Tuyển dụng trước 09/4/2026: Đang giữ hạng mã cũ, đủ điều kiện chuyển sang mã mới nhưng chưa được bổ nhiệm</strong>
+              <span>Đáp ứng điều kiện theo TT 01, 02, 03, 04/2021 hoặc TT 08/2023 nhưng đến trước 30/10/2026 chưa được bổ nhiệm CDNN mới.</span>
+            </div>
+          </label>
+
+          <label class="radio-card">
+            <input type="radio" name="wizCase" value="unchanged" />
+            <div>
+              <strong>Đã được bổ nhiệm đúng hạng CDNN mới (không thay đổi mã số hạng) hoặc đã trúng tuyển kỳ thi/xét thăng hạng hợp lệ</strong>
+              <span>Hồ sơ CDNN hiện tại đã đúng mã mới theo quy định hiện hành.</span>
+            </div>
+          </label>
+
+          <label class="radio-card">
+            <input type="radio" name="wizCase" value="want_promote" />
+            <div>
+              <strong>Chỉ từng giữ Hạng III (đã chuyển Hạng III mới), nay đủ tiêu chuẩn muốn lên Hạng II</strong>
+              <span>Chưa từng giữ Hạng II và không thuộc các trường hợp chuyển tiếp trên.</span>
+            </div>
+          </label>
+        </div>
+
+        <!-- Khối kiểm tra chi tiết dành riêng cho TH1 -->
+        <div id="th1DetailBox" class="sub-eval-box"></div>
+      </article>
+
+      <!-- Kết quả tự xác định -->
+      <article id="wizardResultCard" class="result-card"></article>
+    </section>
+
+    <!-- TAB 2: 3 TRƯỜNG HỢP & TÌNH HUỐNG (INFOGRAPHIC TƯƠNG TÁC) -->
+    <section id="tab-cases" class="tab-panel" aria-labelledby="nav-cases">
+      <div class="section-intro">
+        <h2>Tổng quan & 3 Trường hợp áp dụng (Điều 5)</h2>
+        <p>Hệ thống hóa trực quan toàn bộ Thông tư 93/2026/TT-BGDĐT và Công văn 8830/BGDĐT-NGCBQLGD</p>
+      </div>
+
+      <div id="highlightsGrid" class="highlights-grid"></div>
+
+      <div id="threeCasesContainer"></div>
+
+      <article class="card">
+        <div class="flex-between">
+          <h3>🔎 Bảng nhận diện nhanh tình huống thường gặp</h3>
+        </div>
+        <div class="filter-bar" id="scenarioFilterBar">
+          <button type="button" class="filter-pill active" data-filter="all">Tất cả (11)</button>
+          <button type="button" class="filter-pill" data-filter="TH1">TH1</button>
+          <button type="button" class="filter-pill" data-filter="TH2">TH2</button>
+          <button type="button" class="filter-pill" data-filter="TH3">TH3</button>
+          <button type="button" class="filter-pill" data-filter="other">Miễn / Khác</button>
+        </div>
+        <div id="quickScenariosList" class="scenario-stack"></div>
+      </article>
+    </section>
+
+    <!-- TAB 3: TRA MÃ CDNN & XẾP LƯƠNG -->
+    <section id="tab-salary" class="tab-panel" aria-labelledby="nav-salary">
+      <div class="section-intro">
+        <h2>Đối chiếu Mã số CDNN & Nguyên tắc Xếp lương</h2>
+        <p>Bảng chuyển đổi mã cũ ↔ mã mới và quy định bảo lưu hệ số lương</p>
+      </div>
+
+      <article class="card">
+        <h3>🔢 Bảng đối chiếu Mã số CDNN theo từng cấp học</h3>
+        <div class="table-scroll" id="cdnnTableWrap"></div>
+      </article>
+
+      <article class="card highlight-card">
+        <h3>💰 4 Nguyên tắc vàng về Tiền lương & Bảo lưu trong TT93</h3>
+        <div class="timeline-list">
+          <div class="timeline-step">
+            <strong>1. Giữ nguyên hệ số lương / Hưởng hệ số chênh lệch bảo lưu (TH1 chưa đủ điều kiện giữ hạng cao)</strong>
+            <p>• <strong>Tiểu học (điểm d2) & THCS (điểm đ2):</strong> Khi bổ nhiệm xuống Hạng III (<code>V.07.03.29</code> / <code>V.07.04.32</code>) được <strong>giữ nguyên hệ số lương đang hưởng</strong>.<br/>• <strong>Mầm non (điểm c2) & THPT (điểm e2):</strong> Khi bổ nhiệm xuống hạng liền kề (<code>V.07.02.26</code> / <code>V.07.05.14</code>) được chuyển xếp ngang bậc lương + hưởng thêm <strong>hệ số chênh lệch bảo lưu</strong> (theo TT 02/2007/TT-BNV) cho bằng hệ số lương đang hưởng.<br/>• Toàn bộ thời gian đã tính xét nâng bậc lương trước khi chuyển đều được <strong>bảo lưu</strong> cho lần nâng lương sau!</p>
+          </div>
+          <div class="timeline-step">
+            <strong>2. Tính lùi mốc hưởng lương khôi phục quyền lợi (TH2 — Khoản 2 Điều 5)</strong>
+            <p>Giáo viên bị xếp xuống hạng thấp do địa phương khống chế tỷ lệ cơ cấu hạng nay được bổ nhiệm lại đúng Hạng I / Hạng II: <strong>Thời điểm bổ nhiệm lại và hưởng lương Hạng I / II được tính kể từ ngày ban hành quyết định bổ nhiệm hạng thấp trước đó!</strong></p>
+          </div>
+          <div class="timeline-step">
+            <strong>3. Đã xếp lại theo TT 08/2023 nhưng TT93 có lợi hơn (Điểm m Khoản 1 Điều 5)</strong>
+            <p>Trường hợp đã hoàn thành bổ nhiệm lại và xếp lương theo khoản 12 Điều 5 TT 08/2023/TT-BGDĐT thì không làm lại, <strong>TRỪ TRƯỜNG HỢP việc xếp lại theo TT93 bảo đảm quyền lợi hơn cho giáo viên về tiền lương hoặc hạng chức danh!</strong></p>
+          </div>
+          <div class="timeline-step">
+            <strong>4. Gỡ vướng bằng Đại học cho Giáo viên Mầm non (Điều 3 TT93)</strong>
+            <p>GV Mầm non Hạng II và Hạng I được công nhận đạt chuẩn trình độ đào tạo nếu có bằng Cử nhân ngành ĐTGV Mầm non <strong>HOẶC có bằng Cao đẳng ngành ĐTGV Mầm non + bằng Cử nhân các ngành thuộc nhóm ngành Khoa học giáo dục</strong> (như Quản lý giáo dục...).</p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- TAB 4: QUY TRÌNH, MINH CHỨNG & CÔNG VĂN 8830 -->
+    <section id="tab-process" class="tab-panel" aria-labelledby="nav-process">
+      <div class="section-intro">
+        <h2>Quy trình rà soát & Hồ sơ minh chứng</h2>
+        <p>Theo Điều 6, Điều 7 TT93, Công văn 8830/BGDĐT-NGCBQLGD và Công văn 6956/SGDĐT-TCCB</p>
+      </div>
+
+      <article class="card warning-border">
+        <h3>📌 Chỉ đạo quan trọng tại Công văn 8830/BGDĐT-NGCBQLGD (07/12/2026)</h3>
+        <ul class="bullet-list">
+          <li><strong>Hoàn thành trước 31/12/2026:</strong> Các Sở GD&ĐT, UBND cấp xã và cơ sở giáo dục hoàn tất rà soát, bổ nhiệm và xếp lương trước ngày 31/12/2026.</li>
+          <li><strong>Tuyệt đối không phát sinh thủ tục rườm rà:</strong> Trường hợp nhà giáo <strong>không thay đổi mã số hạng</strong> của chức danh được bổ nhiệm thì <strong>không cần ban hành quyết định bổ nhiệm thay thế</strong> (Khoản 4 Điều 7), không bắt giáo viên làm lại hồ sơ hàng loạt.</li>
+          <li><strong>Chuyển tiếp sang Vị trí việc làm (NĐ 232/2026/NĐ-CP):</strong> Khi cấp có thẩm quyền phê duyệt vị trí việc làm mới, nhà giáo được chuyển thẳng từ CDNN đang giữ sang bậc nghề nghiệp của vị trí việc làm.</li>
+          <li><strong>Quyền dự xét thăng hạng (Khoản 5 Điều 7):</strong> Tại địa phương tiếp tục xét thăng hạng theo Đề án phê duyệt trước 30/6/2026, giáo viên sau khi bổ nhiệm theo TT93 đủ tiêu chuẩn và đơn vị còn chỉ tiêu vẫn được đăng ký dự xét thăng hạng bình thường.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h3>📂 4 Loại minh chứng hợp lệ (Điểm i Khoản 1 Điều 5)</h3>
+        <p class="muted">Dành cho giáo viên thuộc TH1 chứng minh việc thực hiện 02 nhóm nhiệm vụ trong năm học 2024–2025 và 2025–2026:</p>
+        <div id="evidencesList" class="stack-cards" style="margin-top:10px;"></div>
+      </article>
+
+      <article class="card">
+        <h3>🏫 Quy trình 4 bước thực hiện tại Cơ sở giáo dục & Địa phương</h3>
+        <div id="workflowList" class="timeline-list"></div>
+      </article>
+    </section>
+
+    <!-- TAB 5: TOÀN VĂN & TẢI PDF GỐC -->
+    <section id="tab-fulltext" class="tab-panel" aria-labelledby="nav-fulltext">
+      <div class="section-intro">
+        <h2>Toàn văn Thông tư 93/2026/TT-BGDĐT & Văn bản liên quan</h2>
+        <p>Trích xuất chính xác từ bản PDF ký số của Bộ Giáo dục và Đào tạo (30/10/2026)</p>
+      </div>
+
+      <!-- Khung tải/xem PDF gốc ký số -->
+      <article class="card pdf-download-card">
+        <div class="pdf-card-inner">
+          <div>
+            <span class="badge-blue">Bản gốc ký số • Văn phòng Chính phủ</span>
+            <h3>Thông tư số 93/2026/TT-BGDĐT (11 trang PDF)</h3>
+            <p class="muted">Ký ban hành ngày 30/10/2026 bởi Thứ trưởng Bộ GD&ĐT Phạm Ngọc Thưởng.</p>
+          </div>
+          <div class="pdf-actions">
+            <a href="./93-2026-TT-BGDDT.pdf" target="_blank" rel="noopener" class="btn-primary">👁️ Xem trực tiếp PDF</a>
+            <a href="./93-2026-TT-BGDDT.pdf" download="Thong-tu-93-2026-TT-BGDDT.pdf" class="btn-outline">⬇️ Tải về máy</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Hệ thống văn bản căn cứ -->
+      <article class="card">
+        <h3>📚 Hệ thống văn bản chính & Công văn hướng dẫn</h3>
+        <div id="relatedDocsList" class="stack-cards"></div>
+      </article>
+
+      <!-- Chi tiết 7 Điều -->
+      <article class="card">
+        <h3>📜 Nội dung chi tiết 4 Chương – 7 Điều của Thông tư 93</h3>
+        <div id="fullArticlesList"></div>
+      </article>
+
+      <footer class="doc-footer">
+        <p><strong>Nguồn dữ liệu pháp lý:</strong> Văn bản gốc ký số <em>Thông tư số 93/2026/TT-BGDĐT</em> ngày 30/10/2026 (Cổng Thông tin điện tử Chính phủ), <em>Công văn số 8830/BGDĐT-NGCBQLGD</em> ngày 07/12/2026 của Bộ GD&ĐT và <em>Công văn số 6956/SGDĐT-TCCB</em> ngày 05/12/2026 của Sở GD&ĐT Hà Nội.</p>
+      </footer>
+    </section>
+  </main>
+
+  <!-- Thanh điều hướng dưới cùng tối ưu thao tác điện thoại -->
+  <nav class="bottom-nav" aria-label="Điều hướng chính">
+    <button type="button" class="nav-item active" id="nav-wizard" data-target="tab-wizard">
+      <span class="nav-icon" aria-hidden="true">🧭</span>
+      <span class="nav-label">Tự Xác Định</span>
+    </button>
+    <button type="button" class="nav-item" id="nav-cases" data-target="tab-cases">
+      <span class="nav-icon" aria-hidden="true">📋</span>
+      <span class="nav-label">3 Trường Hợp</span>
+    </button>
+    <button type="button" class="nav-item" id="nav-salary" data-target="tab-salary">
+      <span class="nav-icon" aria-hidden="true">🔢</span>
+      <span class="nav-label">Mã & Lương</span>
+    </button>
+    <button type="button" class="nav-item" id="nav-process" data-target="tab-process">
+      <span class="nav-icon" aria-hidden="true">🏫</span>
+      <span class="nav-label">Quy Trình</span>
+    </button>
+    <button type="button" class="nav-item" id="nav-fulltext" data-target="tab-fulltext">
+      <span class="nav-icon" aria-hidden="true">📜</span>
+      <span class="nav-label">Toàn Văn</span>
+    </button>
+  </nav>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
